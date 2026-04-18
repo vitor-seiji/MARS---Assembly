@@ -1,0 +1,46 @@
+#Ana Paula Barros de Jesus - RA00359004
+#Pedro Cione Barbosa - RA00360136
+#Vitor Seiji Colombo Nishida - RA00358519
+
+#Lista 03 - Exercício 02
+
+.data
+	prompt: .asciiz "Digite um número: "
+	primoMsg: .asciiz "Primo"
+	naoPrimoMsg: .asciiz "Nao Primo"
+.text
+
+li $t2, 2 # variável para dividir o número
+
+addi $v0, $zero, 4  	# v0 = 4		
+la $a0, prompt		# a0 recebe a mensagem
+syscall   
+
+# Recebe input numero inteiro do usuario em v0 (syscall codigo 5)
+addi $v0, $zero, 5	# v0 = 5
+syscall
+
+move $t1, $v0 # guarda o valor de input em t1
+
+loop:
+beq $t1, $t2, primo #verifica se as divisões chegaram até o número inputado, logo não é primo
+
+rem $t0, $t1, $t2 #calcula o resta da divisao de t1 e t2
+beq $t0, $zero, naoPrimo #se o resto for zero logo t1 não é primo
+addi $t2, $t2, 1 # incrementa 1 no t2
+j loop
+
+primo:
+addi $v0, $zero, 4 	# v0 = 4
+la $a0, primoMsg	# a0 recebe a mensagem
+syscall
+j end
+
+naoPrimo:
+addi $v0, $zero, 4 	# v0 = 4
+la $a0, naoPrimoMsg	# a0 recebe a mensagem
+syscall
+
+end:
+
+
